@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENIOR CITIZEN-TIME BANK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #2d8aa1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --bg-color: #fff;
+            --card-bg: #f9f9f9;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --light-color: #2c3e50;
+            --dark-color: #1a252f;
+            --text-color: #2a839a;
+            --bg-color: #1a252f;
+            --card-bg: #2c3e50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            color: rgb(4, 12, 18);
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: rgb(46, 141, 204);
+            padding: 1rem 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin: 0;
+            padding: 0.5rem 0;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin: 1.5rem 0 1rem;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            margin: 1rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            background-color: var(--dark-color);
+            padding: 0.5rem 0;
+            position: sticky;
+            top: 68px;
+            z-index: 99;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary-color);
+        }
+
+        .page {
+            display: none;
+            padding: 2rem 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+        }
+
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-small {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .action-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .action-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .service-card img {
+            width: 100%;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .request-list {
+            margin: 2rem 0;
+        }
+
+        .request-item {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .request-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .request-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .status-waiting {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .status-confirmed {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .status-completed {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            max-height: 500px;
+            border: 1px solid var(--primary-color);
+        }
+
+        .chatbot-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-messages {
+            padding: 1rem;
+            overflow-y: auto;
+            flex-grow: 1;
+            max-height: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #ddd;
+        }
+
+        .chatbot-input input {
+            flex-grow: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-right: 0.5rem;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .message {
+            margin-bottom: 0.5rem;
+            padding: 0.8rem;
+            border-radius: 5px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .bot-message {
+            background-color: var(--secondary-color);
+            color: white;
+            align-self: flex-start;
+        }
+
+        .user-message {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            align-self: flex-end;
+        }
+
+        /* removed voice assistant */
+
+        .emergency-btn {
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(231, 76, 60, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+            }
+        }
+
+        .emergency-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background-color: var(--card-bg);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .language-selector {
+            position: fixed;
+            top: 130px;
+            right: 20px;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            max-width: 300px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .video-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .video-card iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+        }
+
+        .video-info {
+            padding: 1rem;
+        }
+
+        .profile-info {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .profile-info p {
+            margin: 0.5rem 0;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-info strong {
+            display: inline-block;
+            width: 150px;
+        }
+
+        .gps-tracker {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        #map {
+            height: 300px;
+            width: 100%;
+            border-radius: 5px;
+            margin-top: 1rem;
+            background-color: #eee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+        }
+
+        /* Home page chat box */
+        .home-chat-box {
+            position: fixed;
+            right: 20px;
+            top: 150px;
+            width: 300px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 99;
+            border: 1px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 400px;
+        }
+
+        .home-chat-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .home-chat-content {
+            padding: 1rem;
+            overflow-y: auto;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .home-chat-input {
+            display: flex;
+            padding: 0.8rem;
+            border-top: 1px solid #ddd;
+        }
+
+        .home-chat-input input {
+            flex-grow: 1;
+            padding: 0.6rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-right: 0.5rem;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* Rewards section */
+        .rewards-section {
+            margin-top: 2rem;
+        }
+
+        .rewards-dropdown {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .rewards-content {
+            display: none;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .rewards-content.active {
+            display: block;
+        }
+
+        .reward-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .reward-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 1rem;
+        }
+
+        .reward-info h4 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        /* Rating stars */
+        .rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            margin: 1rem 0;
+        }
+
+        .rating input {
+            display: none;
+        }
+
+        .rating label {
+            font-size: 1.5rem;
+            color: #ccc;
+            cursor: pointer;
+            padding: 0 0.2rem;
+        }
+
+        .rating input:checked ~ label,
+        .rating input:hover ~ label {
+            color: #ffcc00;
+        }
+
+        .rating label:hover,
+        .rating label:hover ~ label {
+            color: #ffcc00;
+        }
+
+        /* Form styles */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        /* FIXED Modal Styles - No more scroll issues */
+        #modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        #service-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            z-index: 1001;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        #service-modal.open {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: white;
+            text-align: left;
+        }
+
+        .modal-content {
+            padding: 1.5rem;
+            overflow-y: auto;
+            flex: 1;
+            max-height: calc(90vh - 200px);
+        }
+
+        .modal-buttons {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 1rem;
+            flex-shrink: 0;
+            background-color: var(--card-bg);
+        }
+
+        .modal-buttons .btn {
+            flex: 1;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .quick-actions {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+            
+            .chatbot-container {
+                width: 90%;
+                right: 5%;
+            }
+            
+            .request-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .request-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .home-chat-box {
+                display: none;
+            }
+
+            #service-modal {
+                width: 95%;
+                max-height: 95vh;
+            }
+
+            .modal-content {
+                max-height: calc(95vh - 180px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-menu a {
+                padding: 0.5rem;
+                font-size: 0.8rem;
+            }
+            
+            .action-card {
+                padding: 1rem;
+            }
+            
+            .service-card {
+                padding: 1rem;
+            }
+
+            #service-modal {
+                max-height: 98vh;
+            }
+
+            .modal-content {
+                max-height: calc(98vh - 160px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Portal -->
+    <div id="portal">
+        <header>
+            <div class="container">
+                <h1>SENIOR CITIZEN-TIME BANK</h1>
+            </div>
+        </header>
+        
+        <nav class="nav-menu">
+            <div class="container">
+                <a href="#" data-page="home" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="#" data-page="about"><i class="fas fa-info-circle"></i> About</a>
+                <a href="#" data-page="services"><i class="fas fa-hands-helping"></i> Services</a>
+                <a href="#" data-page="requests"><i class="fas fa-list"></i> Requests</a>
+                <a href="#" data-page="videos"><i class="fas fa-video"></i> Videos</a>
+                <a href="#" data-page="profile"><i class="fas fa-user"></i> Profile</a>
+                <a href="#" data-page="contact"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+        </nav>
+        
+        <div class="container">
+            <!-- Home Page -->
+            <div id="home-page" class="page active">
+                <section class="hero">
+                    <h2>Welcome to Senior Assistance</h2>
+                    <p><strong>We're here to help you with your daily needs</strong></p>
+                </section>
+                
+                <h3>Quick Actions</h3>
+                <div class="quick-actions">
+                    <div class="action-card" onclick="showServiceModal('bank')">
+                        <i class="fas fa-university"></i>
+                        <p>Bank Help</p>
+                    </div>
+                    <div class="action-card" onclick="showServiceModal('hospital')">
+                        <i class="fas fa-hospital"></i>
+                        <p>Hospital Visit</p>
+                    </div>
+                    <div class="action-card" onclick="showServiceModal('ride')">
+                        <i class="fas fa-car"></i>
+                        <p>Need a Ride</p>
+                    </div>
+                    <div class="action-card" onclick="showServiceModal('grocery')">
+                        <i class="fas fa-shopping-basket"></i>
+                        <p>Grocery Help</p>
+                    </div>
+                    <div class="action-card" onclick="showEmergency()">
+                        <i class="fas fa-bell"></i>
+                        <p>Emergency</p>
+                    </div>
+                </div>
+                
+                <h3>Recent Activities</h3>
+                <div class="request-list" id="recent-activities">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+                
+                <!-- Home Page Chat Box -->
+                <div class="home-chat-box">
+                    <div class="home-chat-header" onclick="toggleHomeChat()">
+                        <h3>Quick Help Chat</h3>
+                        <i class="fas fa-chevron-down" id="home-chat-arrow"></i>
+                    </div>
+                    <div class="home-chat-content" id="home-chat-content">
+                        <div class="message bot-message">Hello! How can I help you today? You can ask me anything about our services.</div>
+                    </div>
+                    <div class="home-chat-input">
+                        <input type="text" id="home-chat-input" placeholder="Type your question...">
+                        <button class="btn btn-small" onclick="sendHomeChatMessage()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+          <!-- About Page -->
+<div id="about-page" class="page">
+    <h2>About Our Service</h2>
+    <div class="service-card">
+        <p>Our Senior Assistance Portal connects seniors with volunteers who can help with various daily tasks and needs. We aim to make life easier for seniors by providing reliable assistance whenever needed.</p>
+        <p>Our platform matches your requests with nearby volunteers based on your location, ensuring quick response times and local support.</p>
+        <p>All volunteers are verified and trained to provide compassionate care and assistance to seniors in our community.</p>
+    </div>
+    
+    <h3>How It Works</h3>
+    <div class="services-grid">
+        <div class="service-card">
+            <i class="fas fa-search-location" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 1rem;"></i>
+            <h3>1. Request Help</h3>
+            <p>Select the type of assistance you need from our services menu or quick actions.</p>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-map-marker-alt" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 1rem;"></i>
+            <h3>2. Find Volunteers</h3>
+            <p>Our system will find available volunteers near your location.</p>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-user-check" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 1rem;"></i>
+            <h3>3. Get Matched</h3>
+            <p>You'll be connected with a volunteer who can assist you.</p>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-thumbs-up" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 1rem;"></i>
+            <h3>4. Receive Help</h3>
+            <p>The volunteer will contact you and provide the requested assistance.</p>
+        </div>
+    </div>
+    
+    <h3>Our Mission</h3>
+    <div class="service-card">
+        <p>We believe every senior deserves access to compassionate assistance and companionship. Our mission is to bridge the gap between seniors who need help and community members who want to help.</p>
+    </div>
+</div>
+
+<!-- Services Page -->
+<div id="services-page" class="page">
+    <h2>Our Services</h2>
+    <p>Select the service you need help with:</p>
+    
+    <div class="services-grid">
+        <div class="service-card" onclick="showServiceModal('bank')">
+            <img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Bank Help">
+            <h3>🏦 Bank Help</h3>
+            <p>Assistance with banking transactions, ATM usage, or financial matters.</p>
+            <button class="btn">Book Now</button>
+        </div>
+        <div class="service-card" onclick="showServiceModal('hospital')">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Hospital Visit">
+            <h3>🏥 Visit Hospital</h3>
+            <p>Accompany you to hospital appointments or help with medical needs.</p>
+            <button class="btn">Book Now</button>
+        </div>
+        <div class="service-card" onclick="showServiceModal('ride')">
+            <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Need a Ride">
+            <h3>🚗 Need a Ride</h3>
+            <p>Transportation to any location you need to go.</p>
+            <button class="btn">Book Now</button>
+        </div>
+        <div class="service-card" onclick="showServiceModal('mobile')">
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Mobile Help">
+            <h3>📱 Mobile Help</h3>
+            <p>Assistance with smartphone or other mobile device issues.</p>
+            <button class="btn">Book Now</button>
+        </div>
+        <div class="service-card" onclick="showServiceModal('grocery')">
+            <img src="https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Grocery Help">
+            <h3>🧹 Grocery or Home Help</h3>
+            <p>Help with shopping, errands, or light household tasks.</p>
+            <button class="btn">Book Now</button>
+        </div>
+        <div class="service-card" onclick="showServiceModal('bored')">
+            <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Spend Time">
+            <h3>📖 Spend Time / Feeling Bored</h3>
+            <p>Someone to talk to or spend time with when you're feeling lonely.</p>
+            <button class="btn">Book Now</button>
+        </div>
+        <div class="service-card" onclick="showServiceModal('govt')">
+            <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Government Services">
+            <h3>🧾 Government Services Help</h3>
+            <p>Assistance with government forms, applications, or services.</p>
+            <button class="btn">Book Now</button>
+        </div>
+        <div class="service-card" onclick="showServiceModal('medicines')">
+            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Pick up Medicines">
+            <h3>📦 Pick up Medicines</h3>
+            <p>Help picking up prescriptions or other medical needs.</p>
+            <button class="btn">Book Now</button>
+        </div>
+    </div>
+</div>
+            <!-- Requests Page -->
+            <div id="requests-page" class="page">
+                <h2>Your Help Requests</h2>
+                <div class="request-list" id="requests-list">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+                
+                <h3>Request History</h3>
+                <div class="request-list" id="history-list">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Help Videos Page -->
+            <div id="videos-page" class="page">
+                <h2>Help Videos</h2>
+                <p>Watch these videos to learn how to use our services:</p>
+                
+                <div class="videos-grid">
+                    <div class="video-card">
+                        <div style="width:100%;height:200px;background-color:#eee;display:flex;justify-content:center;align-items:center;">
+                            <i class="fas fa-video" style="font-size:3rem;color:#666;"></i>
+                        </div>
+                        <div class="video-info">
+                            <h3>How to Request Assistance</h3>
+                            <p>Learn how to request help through our portal.</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div style="width:100%;height:200px;background-color:#eee;display:flex;justify-content:center;align-items:center;">
+                            <i class="fas fa-video" style="font-size:3rem;color:#666;"></i>
+                        </div>
+                        <div class="video-info">
+                            <h3>Using the Emergency Feature</h3>
+                            <p>Learn how to use the emergency assistance feature.</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div style="width:100%;height:200px;background-color:#eee;display:flex;justify-content:center;align-items:center;">
+                            <i class="fas fa-video" style="font-size:3rem;color:#666;"></i>
+                        </div>
+                        <div class="video-info">
+                            <h3>Navigating the Portal</h3>
+                            <p>A guide to all the features of our portal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Page -->
+            <div id="profile-page" class="page">
+                <h2>Your Profile</h2>
+                <div class="profile-info">
+                    <div class="form-group">
+                        <label for="profile-name-input"><strong>Name:</strong></label>
+                        <input type="text" id="profile-name-input" class="form-control" value="Ramesh Kumar" />
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-age-input"><strong>Age:</strong></label>
+                        <input type="number" id="profile-age-input" class="form-control" value="72" />
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-phone-input"><strong>Phone:</strong></label>
+                        <input type="tel" id="profile-phone-input" class="form-control" value="9876543210" />
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-address-input"><strong>Address:</strong></label>
+                        <input type="text" id="profile-address-input" class="form-control" value="123 Senior Lane, Hyderabad, Telangana" />
+                    </div>
+                </div>
+                
+                <!-- Rewards Section -->
+                <div class="rewards-section">
+                    <div class="rewards-dropdown" onclick="toggleRewards()">
+                        <h3>Your Rewards</h3>
+                        <i class="fas fa-chevron-down" id="rewards-arrow"></i>
+                    </div>
+                    <div class="rewards-content" id="rewards-content">
+                        <div class="reward-item">
+                            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Medicine Reward">
+                            <div class="reward-info">
+                                <h4>Free Medicine Package</h4>
+                                <p>Rewarded for 1 month of continuous service usage. Thank you for being with us!</p>
+                            </div>
+                        </div>
+                        <div class="reward-item">
+                            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Thank You Reward">
+                            <div class="reward-info">
+                                <h4>Thank You Certificate</h4>
+                                <p>For being a valued member of our community for 6 months.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>GPS Location</h3>
+                <div class="gps-tracker">
+                    <p>Your current location is being shared with volunteers when you request help.</p>
+                    <div id="map"></div>
+                    <button class="btn" onclick="updateLocation()">Refresh Location</button>
+                </div>
+                
+                <h3>Preferences</h3>
+                <div class="service-card">
+                    <div class="form-group">
+                        <label for="language-pref">Preferred Language:</label>
+                        <select id="language-pref" class="form-control">
+                            <option value="en">English</option>
+                            <option value="te">Telugu</option>
+                            <option value="hi">Hindi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="theme-pref">Theme:</label>
+                        <select id="theme-pref" class="form-control">
+                            <option value="light">Light Mode</option>
+                            <option value="dark">Dark Mode</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="savePreferences()">Save Preferences</button>
+                    <button class="btn btn-outline" onclick="updateInfo()" style="margin-left:10px">Update Info</button>
+                </div>
+            </div>
+            
+            <!-- Contact Page -->
+            <div id="contact-page" class="page">
+                <h2>Contact Us</h2>
+                <div class="service-card">
+                    <h3>Customer Support</h3>
+                    <p><i class="fas fa-phone"></i> 1800-123-4567 (Toll-free)</p>
+                    <p><i class="fas fa-envelope"></i> support@seniorassist.org</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 456 Help Street, Hyderabad, Telangana</p>
+                </div>
+                
+                <h3>Send Feedback</h3>
+                <div class="service-card">
+                    <div class="form-group">
+                        <label for="feedback-type">Feedback Type:</label>
+                        <select id="feedback-type" class="form-control">
+                            <option value="suggestion">Suggestion</option>
+                            <option value="complaint">Complaint</option>
+                            <option value="compliment">Compliment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-message">Message:</label>
+                        <textarea id="feedback-message" rows="5" class="form-control" style="width: 100%;" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Rating:</label>
+                        <div class="rating">
+                            <input type="radio" id="star5" name="rating" value="5">
+                            <label for="star5" title="Excellent">★</label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4" title="Good">★</label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3" title="Average">★</label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2" title="Poor">★</label>
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1" title="Very Poor">★</label>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="submitFeedback()">Submit Feedback</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Service Modal with Booking Form -->
+        <div id="modal-overlay"></div>
+        <div id="service-modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Service Title</h2>
+            </div>
+            
+            <div class="modal-content">
+                <div class="form-group">
+                    <label for="service-name">Your Name:</label>
+                    <input type="text" id="service-name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-age">Your Age:</label>
+                    <input type="number" id="service-age" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-phone">Phone Number:</label>
+                    <input type="tel" id="service-phone" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-address">Address:</label>
+                    <textarea id="service-address" class="form-control" rows="2" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="service-location">Location (optional):</label>
+                    <input type="text" id="service-location" class="form-control" placeholder="e.g., Apartment 12B, City Hospital">
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-details">Service Details (optional):</label>
+                    <textarea id="service-details" rows="3" class="form-control" placeholder="Please provide any additional details about what you need help with"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-date">Preferred Date:</label>
+                    <input type="date" id="service-date" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service-time">Preferred Time:</label>
+                    <input type="time" id="service-time" class="form-control" required>
+                </div>
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="btn" onclick="submitRequest()">Submit Request</button>
+                <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+        
+        <!-- Chatbot -->
+        <div class="chatbot-container" id="chatbot">
+            <div class="chatbot-header">
+                <h3>Help Assistant</h3>
+                <i class="fas fa-times" onclick="toggleChatbot()"></i>
+            </div>
+            <div class="chatbot-messages" id="chat-messages">
+                <div class="message bot-message">Hello! How can I help you today?</div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chat-input" placeholder="Type your message...">
+                <button class="btn" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        
+        <!-- Voice Assistant removed -->
+        
+        <!-- Emergency Button -->
+        <div class="emergency-btn" onclick="showEmergency()">
+            <i class="fas fa-exclamation"></i>
+        </div>
+        
+        <!-- Theme Toggle -->
+        <div class="theme-toggle" onclick="toggleTheme()">
+            <i class="fas fa-moon"></i>
+        </div>
+        
+        <!-- Language Selector -->
+        <div class="language-selector" onclick="changeLanguage()">
+            <i class="fas fa-language"></i> <span id="current-language">English</span>
+        </div>
+        
+        <!-- Notification -->
+        <div class="notification" id="notification">
+            <span id="notification-message">Notification message</span>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentService = '';
+        let requests = [
+            { id: 1, type: 'Bank Help', status: 'Confirmed', student: 'Rahul', phone: '9876543210', date: '2023-05-15', time: '10:00 AM', details: 'Need help with ATM withdrawal' },
+            { id: 2, type: 'Hospital Visit', status: 'Completed', student: 'Priya', phone: '8765432109', date: '2023-05-10', time: '2:30 PM', details: 'Regular checkup at City Hospital' },
+            { id: 3, type: 'Grocery Help', status: 'Waiting', student: '', phone: '', date: '2023-05-18', time: '11:00 AM', details: 'Weekly grocery shopping' }
+        ];
+        
+        let userProfile = {
+            name: 'Ramesh Kumar',
+            age: '72',
+            phone: '9876543210',
+            address: '123 Senior Lane, Hyderabad, Telangana',
+            language: 'en',
+            theme: 'light'
+        };
+        
+        // API key for senior backend (must match server API_KEY)
+    const CLIENT_API_KEY = 'devkey';
+
+    // Initialize the portal
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            loadRequests();
+            
+            // Add event listeners
+            document.getElementById('chat-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendChatMessage();
+                }
+            });
+            
+            document.getElementById('home-chat-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendHomeChatMessage();
+                }
+            });
+            
+            document.getElementById('modal-overlay').addEventListener('click', closeModal);
+            document.getElementById('theme-pref').addEventListener('change', function() {
+                applyTheme(this.value);
+            });
+            
+            // Set default date to today and time to next hour
+            const now = new Date();
+            const nextHour = new Date(now.getTime() + 60 * 60 * 1000);
+            
+            document.getElementById('service-date').valueAsDate = now;
+            document.getElementById('service-time').value = `${String(nextHour.getHours()).padStart(2, '0')}:${String(nextHour.getMinutes()).padStart(2, '0')}`;
+        });
+        
+        // Load user data
+        function loadUserData() {
+            document.getElementById('profile-name-input').value = userProfile.name || '';
+            document.getElementById('profile-age-input').value = userProfile.age || '';
+            document.getElementById('profile-phone-input').value = userProfile.phone || '';
+            document.getElementById('profile-address-input').value = userProfile.address || '';
+            
+            // Set form fields with empty values
+            document.getElementById('service-name').value = userProfile.name || '';
+            document.getElementById('service-age').value = userProfile.age || '';
+            document.getElementById('service-phone').value = userProfile.phone || '';
+            document.getElementById('service-address').value = userProfile.address || '';
+            
+            // Set preferences
+            document.getElementById('language-pref').value = userProfile.language;
+            document.getElementById('theme-pref').value = userProfile.theme;
+            applyTheme(userProfile.theme);
+        }
+        
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const pageElement = document.getElementById(pageId + '-page');
+            if (pageElement) {
+                pageElement.classList.add('active');
+            }
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.style.color = 'white';
+            });
+            const activeLink = document.querySelector(`.nav-menu a[data-page="${pageId}"]`);
+            if (activeLink) {
+                activeLink.style.color = 'var(--secondary-color)';
+            }
+            
+            // Special handling for certain pages
+            if (pageId === 'requests') {
+                loadRequests();
+            } else if (pageId === 'profile') {
+                setTimeout(initMap, 100);
+            }
+        }
+        
+        // Add click event to nav links
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage(this.getAttribute('data-page'));
+            });
+        });
+        
+        // Load requests
+        async function loadRequests() {
+            const requestsList = document.getElementById('requests-list');
+            const historyList = document.getElementById('history-list');
+            const recentActivities = document.getElementById('recent-activities');
+            
+            requestsList.innerHTML = '';
+            historyList.innerHTML = '';
+            recentActivities.innerHTML = '';
+            
+            try {
+                // Fetch tasks created by this senior from backend
+                const resp = await fetch('http://127.0.0.1:5000/api/senior/senior1/tasks', {
+                    headers: { 'X-API-KEY': CLIENT_API_KEY }
+                });
+                if (!resp.ok) throw new Error('Failed to load');
+                const tasksData = await resp.json();
+                
+                // Active tasks (new + upcoming)
+                const activeTasks = [...(tasksData.new || []), ...(tasksData.upcoming || [])];
+                activeTasks.forEach(task => {
+                    const requestItem = document.createElement('div');
+                    requestItem.className = 'request-item';
+                    const statusClass = task.status === 'upcoming' ? 'status-confirmed' : 'status-waiting';
+                    const scheduledTime = task.scheduled_time ? new Date(task.scheduled_time) : null;
+                    const dateStr = scheduledTime ? formatDate(scheduledTime) : 'Not scheduled';
+                    const timeStr = scheduledTime ? formatTime(scheduledTime) : '';
+                    requestItem.innerHTML = `
+                        <div class="request-info">
+                            <strong>${task.title}</strong>
+                            <p>${dateStr} ${timeStr ? `at ${timeStr}` : ''}</p>
+                            ${task.details ? `<p><em>${task.details}</em></p>` : ''}
+                        </div>
+                        <div class="request-actions">
+                            <span class="request-status ${statusClass}">${task.status === 'upcoming' ? 'Confirmed' : 'Waiting'}</span>
+                            <button class="btn btn-accent btn-small" onclick="cancelRequest('${task.id}')"><i class="fas fa-times"></i> Cancel</button>
+                            ${task.status === 'upcoming' ? `<button class="btn btn-small" onclick="completeRequest('${task.id}')"><i class="fas fa-check"></i> Complete</button>` : ''}
+                        </div>
+                    `;
+                    requestsList.appendChild(requestItem);
+                });
+                
+                // Completed tasks
+                (tasksData.completed || []).forEach(task => {
+                    const requestItem = document.createElement('div');
+                    requestItem.className = 'request-item';
+                    const scheduledTime = task.scheduled_time ? new Date(task.scheduled_time) : null;
+                    const dateStr = scheduledTime ? formatDate(scheduledTime) : 'Not scheduled';
+                    const timeStr = scheduledTime ? formatTime(scheduledTime) : '';
+                    requestItem.innerHTML = `
+                        <div class="request-info">
+                            <strong>${task.title}</strong>
+                            <p>${dateStr} ${timeStr ? `at ${timeStr}` : ''}</p>
+                            ${task.details ? `<p><em>${task.details}</em></p>` : ''}
+                        </div>
+                        <div class="request-actions">
+                            <span class="request-status status-completed">Completed</span>
+                        </div>
+                    `;
+                    historyList.appendChild(requestItem);
+                });
+                
+                // Recent activities (top 2 by scheduled_time)
+                const recentTasks = [...(tasksData.new || []), ...(tasksData.upcoming || []), ...(tasksData.completed || [])]
+                    .sort((a, b) => new Date(b.scheduled_time || 0) - new Date(a.scheduled_time || 0))
+                    .slice(0, 2);
+                recentTasks.forEach(task => {
+                    const activityItem = document.createElement('div');
+                    activityItem.className = 'request-item';
+                    const statusClass = task.status === 'completed' ? 'status-completed' : (task.status === 'upcoming' ? 'status-confirmed' : 'status-waiting');
+                    const scheduledTime = task.scheduled_time ? new Date(task.scheduled_time) : null;
+                    const dateStr = scheduledTime ? formatDate(scheduledTime) : 'Not scheduled';
+                    const timeStr = scheduledTime ? formatTime(scheduledTime) : '';
+                    activityItem.innerHTML = `
+                        <div class="request-info">
+                            <strong>${task.title}</strong>
+                            <p>${dateStr} ${timeStr ? `at ${timeStr}` : ''}</p>
+                        </div>
+                        <div class="request-actions">
+                            <span class="request-status ${statusClass}">${task.status.charAt(0).toUpperCase() + task.status.slice(1)}</span>
+                        </div>
+                    `;
+                    recentActivities.appendChild(activityItem);
+                });
+                
+                if (activeTasks.length === 0) requestsList.innerHTML = '<p>No active requests at the moment.</p>';
+                if ((tasksData.completed || []).length === 0) historyList.innerHTML = '<p>No completed requests yet.</p>';
+                if (recentTasks.length === 0) recentActivities.innerHTML = '<p>No recent activities.</p>';
+            } catch (err) {
+                // Fallback to local array if backend not reachable
+                requests.sort((a, b) => new Date(b.date + ' ' + b.time) - new Date(a.date + ' ' + a.time));
+                requests.forEach(request => {
+                    const requestItem = document.createElement('div');
+                    requestItem.className = 'request-item';
+                    let statusClass = '';
+                    if (request.status === 'Waiting') statusClass = 'status-waiting';
+                    else if (request.status === 'Confirmed') statusClass = 'status-confirmed';
+                    else if (request.status === 'Completed') statusClass = 'status-completed';
+                    requestItem.innerHTML = `
+                        <div class="request-info">
+                            <strong>${request.type}</strong>
+                            <p>${request.date} at ${request.time}</p>
+                            ${request.details ? `<p><em>${request.details}</em></p>` : ''}
+                        </div>
+                        <div class="request-actions">
+                            <span class="request-status ${statusClass}">${request.status}</span>
+                            ${request.student ? `<a href="tel:${request.phone}" class="btn btn-small"><i class="fas fa-phone"></i> Call</a>` : ''}
+                        </div>
+                    `;
+                    if (request.status === 'Completed') historyList.appendChild(requestItem); else requestsList.appendChild(requestItem);
+                });
+            requests.slice(0, 2).forEach(request => {
+                const activityItem = document.createElement('div');
+                activityItem.className = 'request-item';
+                let statusClass = '';
+                if (request.status === 'Waiting') statusClass = 'status-waiting';
+                else if (request.status === 'Confirmed') statusClass = 'status-confirmed';
+                else if (request.status === 'Completed') statusClass = 'status-completed';
+                activityItem.innerHTML = `
+                    <div class="request-info">
+                        <strong>${request.type}</strong>
+                        <p>${request.date} at ${request.time}</p>
+                    </div>
+                    <div class="request-actions">
+                        <span class="request-status ${statusClass}">${request.status}</span>
+                    </div>
+                `;
+                recentActivities.appendChild(activityItem);
+            });
+            }
+        }
+        
+        // Cancel request
+        function cancelRequest(requestId) {
+            if (confirm('Are you sure you want to cancel this request?')) {
+                requests = requests.filter(request => request.id !== requestId);
+                loadRequests();
+                showNotification('Request cancelled successfully');
+            }
+        }
+        
+        // Complete request
+        function completeRequest(requestId) {
+            const requestIndex = requests.findIndex(request => request.id === requestId);
+            if (requestIndex !== -1) {
+                requests[requestIndex].status = 'Completed';
+                loadRequests();
+                showNotification('Request marked as completed');
+            }
+        }
+        
+        // Show service modal
+        function showServiceModal(serviceType) {
+            currentService = serviceType;
+            const modal = document.getElementById('service-modal');
+            const overlay = document.getElementById('modal-overlay');
+            const title = document.getElementById('modal-title');
+            const modalContent = document.querySelector('.modal-content');
+            
+                // Set title based on service type
+                const serviceTitles = {
+                    'bank': '🏦 Bank Help',
+                    'hospital': '🏥 Hospital Visit',
+                    'ride': '🚗 Need a Ride',
+                    'mobile': '📱 Mobile Help',
+                    'grocery': '🧹 Grocery or Home Help',
+                    'bored': '📖 Spend Time / Feeling Bored',
+                    'govt': '🧾 Government Services Help',
+                    'medicines': '📦 Pick up Medicines'
+                };
+                
+                title.textContent = serviceTitles[serviceType] || 'Request Help';
+            
+            // Reset form (all fields empty)
+            document.getElementById('service-name').value = '';
+            document.getElementById('service-age').value = '';
+            document.getElementById('service-phone').value = '';
+            document.getElementById('service-address').value = '';
+            document.getElementById('service-details').value = '';
+            
+            // Set default date to today and time to next hour
+            const now = new Date();
+            const nextHour = new Date(now.getTime() + 60 * 60 * 1000);
+            
+            document.getElementById('service-date').valueAsDate = now;
+            document.getElementById('service-time').value = `${String(nextHour.getHours()).padStart(2, '0')}:${String(nextHour.getMinutes()).padStart(2, '0')}`;
+            
+            // Reset scroll position
+                modalContent.scrollTop = 0;
+            
+            // Show modal
+            modal.classList.add('open');
+            overlay.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('service-modal');
+            const overlay = document.getElementById('modal-overlay');
+            const modalContent = document.querySelector('.modal-content');
+            
+            // Reset scroll position
+                modalContent.scrollTop = 0;
+            
+            // Hide modal
+            modal.classList.remove('open');
+                overlay.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        // Guard missing feedback form to avoid runtime errors
+        const _feedbackForm = document.getElementById('feedbackForm');
+        if (_feedbackForm) _feedbackForm.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  // Get form elements
+  const form = e.target;
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const responseDiv = document.getElementById('responseMessage');
+  
+  // Show loading state
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+  
+  try {
+    // Prepare data
+    const formData = {
+      feedback_type: form.feedbackType.value,
+      message: form.message.value,
+      rating: parseInt(form.rating.value),
+      // Add user_id if available
+      // user_id: currentUserId 
+    };
+    
+    // Send to backend
+    const response = await fetch('/api/feedback', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData)
+    });
+    
+    const result = await response.json();
+    
+    // Show response
+    responseDiv.classList.remove('hidden');
+    if (response.ok) {
+      responseDiv.className = 'success-message';
+      responseDiv.textContent = result.message || 'Feedback submitted successfully!';
+      form.reset();
+    } else {
+      responseDiv.className = 'error-message';
+      responseDiv.textContent = result.error || 'Failed to submit feedback';
+    }
+  } catch (error) {
+    console.error('Error:', error);
+    responseDiv.className = 'error-message';
+    responseDiv.textContent = 'Network error. Please try again.';
+  } finally {
+    // Reset button
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Feedback';
+    
+    // Hide message after 5 seconds
+    setTimeout(() => {
+      responseDiv.classList.add('hidden');
+    }, 5000);
+  }
+});
+        // Submit request
+        function submitRequest() {
+            const name = document.getElementById('service-name').value.trim();
+            const age = document.getElementById('service-age').value.trim();
+            const phone = document.getElementById('service-phone').value.trim();
+            const address = document.getElementById('service-address').value.trim();
+            const details = document.getElementById('service-details').value.trim();
+            const loc = (document.getElementById('service-location')?.value || '').trim();
+            const dateInput = document.getElementById('service-date');
+            const timeInput = document.getElementById('service-time');
+            
+            // Validate form
+            if (!name || !age || !phone || !address || !dateInput.value || !timeInput.value) {
+                showNotification('Please fill in all required fields');
+                return;
+            }
+            
+            // Create new request
+            const newRequest = {
+                id: requests.length > 0 ? Math.max(...requests.map(r => r.id)) + 1 : 1,
+                type: document.getElementById('modal-title').textContent,
+                status: 'Waiting',
+                student: '',
+                phone: '',
+                date: formatDate(new Date(dateInput.value)),
+                time: formatTimeFromInput(timeInput.value),
+                details: details
+            };
+            
+            requests.unshift(newRequest);
+            loadRequests();
+            closeModal();
+            
+            // Show notification
+            showNotification('Your request has been submitted. Finding a volunteer...');
+            
+            // Persist to backend so student dashboard sees the task
+            const apiBody = {
+                senior_id: 'senior1',
+                type: currentService || newRequest.type,
+                title: currentService || newRequest.type,
+                preferred_date: dateInput.value,
+                preferred_time: timeInput.value,
+                details: details,
+                location: loc,
+                senior_info: JSON.stringify({ id: 'senior1', name: userProfile.name, phone: userProfile.phone, address: userProfile.address })
+            };
+            (async () => {
+                const endpoints = ['http://127.0.0.1:5000/api/tasks', 'http://127.0.0.1:5001/api/tasks'];
+                let sent = false, lastErr = null, lastResp = null;
+                for (const url of endpoints) {
+                    try {
+                        const ctrl = new AbortController();
+                        const t = setTimeout(() => ctrl.abort(), 7000);
+                        const resp = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-API-KEY': CLIENT_API_KEY },
+                            body: JSON.stringify(apiBody),
+                            signal: ctrl.signal
+                        });
+                        clearTimeout(t);
+                        lastResp = resp;
+                        const j = await resp.json();
+                        if (!resp.ok) throw new Error(j.error || 'Failed');
+                        showNotification(`Sent to student dashboard. Task ID: ${j.task_id || 'N/A'}`);
+                        sent = true;
+                        break;
+                    } catch (e) {
+                        lastErr = e;
+                        continue;
+                    }
+                }
+                if (!sent) {
+                    console.error('Create task error:', lastErr || lastResp);
+                    showNotification('Error sending to student dashboard. Please start the server.', 'error');
+                } else {
+                    // Refresh from backend
+                loadRequests();
+                }
+            })();
+
+            // Simulate finding a volunteer (after 2 seconds)
+            setTimeout(() => {
+                const volunteers = ['Rahul', 'Priya', 'Anjali', 'Suresh', 'Kavita'];
+                const randomVolunteer = volunteers[Math.floor(Math.random() * volunteers.length)];
+                const randomPhone = '9' + Math.floor(100000000 + Math.random() * 900000000);
+                
+                // Update request status
+                const requestIndex = requests.findIndex(r => r.id === newRequest.id);
+                if (requestIndex !== -1) {
+                    requests[requestIndex].status = 'Confirmed';
+                    requests[requestIndex].student = randomVolunteer;
+                    requests[requestIndex].phone = randomPhone;
+                    loadRequests();
+                    
+                    // Show notification
+                    showNotification(`Your request has been confirmed. ${randomVolunteer} (${randomPhone}) will assist you.`);
+                }
+            }, 2000);
+        }
+        
+        // Format date
+        function formatDate(date) {
+            return date.toLocaleDateString('en-IN');
+        }
+        
+        // Format time from time input
+        function formatTimeFromInput(timeString) {
+            const [hours, minutes] = timeString.split(':');
+            let hour = parseInt(hours);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            hour = hour % 12;
+            hour = hour ? hour : 12;
+            return `${hour}:${minutes} ${ampm}`;
+        }
+        
+        // Format time
+        function formatTime(date) {
+            return date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Show emergency modal
+        function showEmergency() {
+            if (confirm('Are you in an emergency situation? This will alert all nearby volunteers.')) {
+                // Create emergency request
+                const emergencyRequest = {
+                    id: requests.length > 0 ? Math.max(...requests.map(r => r.id)) + 1 : 1,
+                    type: '🚨 Emergency Assistance',
+                    status: 'Waiting',
+                    student: '',
+                    phone: '',
+                    date: formatDate(new Date()),
+                    time: formatTime(new Date()),
+                    details: 'Emergency assistance requested'
+                };
+                
+                requests.unshift(emergencyRequest);
+                loadRequests();
+                
+                showNotification('Emergency alert sent to nearby volunteers! Help is on the way.');
+                
+                // Simulate emergency response (after 1 second)
+                setTimeout(() => {
+                    const volunteers = ['Rahul', 'Priya', 'Anjali'];
+                    const randomVolunteer = volunteers[Math.floor(Math.random() * volunteers.length)];
+                    const randomPhone = '9' + Math.floor(100000000 + Math.random() * 900000000);
+            
+                    // Update request status
+                    const requestIndex = requests.findIndex(r => r.id === emergencyRequest.id);
+                    if (requestIndex !== -1) {
+                        requests[requestIndex].status = 'Confirmed';
+                        requests[requestIndex].student = randomVolunteer;
+                        requests[requestIndex].phone = randomPhone;
+                        loadRequests();
+                        
+                        // Show notification
+                        showNotification(`EMERGENCY ALERT: ${randomVolunteer} (${randomPhone}) is on the way to help you!`);
+                        
+                        // In a real app, this would initiate emergency protocols
+                        initiateEmergencyProtocol(randomVolunteer, randomPhone);
+                    }
+                }, 1000);
+            }
+        }
+
+function initiateEmergencyProtocol(volunteerName, volunteerPhone) {
+    // Flash the emergency button
+    const emergencyBtn = document.querySelector('.emergency-btn');
+    emergencyBtn.style.animation = 'pulse 0.5s infinite';
+    
+    // Show emergency contact info
+    const emergencyInfo = document.createElement('div');
+    emergencyInfo.className = 'emergency-info';
+    emergencyInfo.innerHTML = `
+        <h3>Emergency Assistance Activated</h3>
+        <p>Your volunteer ${volunteerName} is on the way</p>
+        <p>Contact: <a href="tel:${volunteerPhone}">${volunteerPhone}</a></p>
+        <button class="btn btn-accent" onclick="cancelEmergency()">Cancel Emergency</button>
+    `;
+    
+    // Add to DOM
+    document.body.appendChild(emergencyInfo);
+    
+    // In a real app, you would also:
+    // 1. Send SMS alerts to emergency contacts
+    // 2. Continuously share location with volunteer
+    // 3. Potentially connect to emergency services
+}
+
+// --- UI helper functions and utilities ---
+function toggleHomeChat() {
+    const content = document.getElementById('home-chat-content');
+    const arrow = document.getElementById('home-chat-arrow');
+    if (!content) return;
+    const hidden = content.style.display === 'none';
+    content.style.display = hidden ? 'block' : 'none';
+    if (arrow) arrow.classList.toggle('fa-rotate-180');
+}
+
+function sendHomeChatMessage() {
+    const input = document.getElementById('home-chat-input');
+    const box = document.getElementById('home-chat-content');
+    if (!input || !box) return;
+    const text = (input.value || '').trim();
+    if (!text) return;
+    const userMsg = document.createElement('div');
+    userMsg.className = 'message user-message';
+    userMsg.textContent = text;
+    box.appendChild(userMsg);
+    input.value = '';
+    const botMsg = document.createElement('div');
+    botMsg.className = 'message bot-message';
+    botMsg.textContent = 'Thanks! We will connect you with a volunteer.';
+    setTimeout(() => box.appendChild(botMsg), 400);
+    box.scrollTop = box.scrollHeight;
+}
+
+function toggleChatbot() {
+    const c = document.getElementById('chatbot');
+    if (!c) return;
+    c.style.display = (c.style.display === 'none' || !c.style.display) ? 'flex' : 'none';
+}
+
+function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const messages = document.getElementById('chat-messages');
+    if (!input || !messages) return;
+    const text = (input.value || '').trim();
+    if (!text) return;
+    const user = document.createElement('div');
+    user.className = 'message user-message';
+    user.textContent = text;
+    messages.appendChild(user);
+    input.value = '';
+
+    const lang = (document.getElementById('language-pref')?.value || userProfile.language || 'en');
+    const replyEn = {
+        help: 'You can request help via Services. After submitting, students will see your task. To cancel, go to Requests and click Cancel.',
+        status: 'Your latest requests are shown in the Requests section. Confirmed means a student accepted your task.',
+        default: 'Thanks! We will connect you with a volunteer. Ask about "help" or "status".'
+    };
+    const replyTe = {
+        help: 'సేవలలో మీ అవసరాన్ని ఎంచుకుని వివరాలు భర్తీ చేసి పంపండి. తరువాత విద్యార్థులు మీ పనిని చూస్తారు. రద్దు చేయాలంటే Requests లో Cancel పై క్లిక్ చేయండి.',
+        status: 'మీ తాజా అభ్యర్థనలు Requests విభాగంలో కనిపిస్తాయి. Confirmed అంటే ఒక విద్యార్థి మీ పనిని అంగీకరించాడు.',
+        default: 'ధన్యవాదాలు! మేము మీకు స్వచ్ఛంద కారుణ్యుడిని కలుపుతాం. "help" లేదా "status" గురించి అడగండి.'
+    };
+    const lower = text.toLowerCase();
+    let key = 'default';
+    if (lower.includes('help') || lower.includes('assist')) key = 'help';
+    if (lower.includes('status') || lower.includes('request')) key = 'status';
+    const botText = (lang === 'te' ? replyTe : replyEn)[key];
+
+    const bot = document.createElement('div');
+    bot.className = 'message bot-message';
+    bot.textContent = botText;
+    setTimeout(() => { messages.appendChild(bot); messages.scrollTop = messages.scrollHeight; }, 300);
+}
+
+function applyTheme(theme) {
+    const html = document.documentElement;
+    if (theme === 'dark') html.setAttribute('data-theme', 'dark');
+    else html.removeAttribute('data-theme');
+    const sel = document.getElementById('theme-pref');
+    if (sel) sel.value = theme === 'dark' ? 'dark' : 'light';
+    userProfile.theme = theme === 'dark' ? 'dark' : 'light';
+}
+
+function toggleTheme() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    applyTheme(isDark ? 'light' : 'dark');
+}
+
+function changeLanguage() {
+    const el = document.getElementById('current-language');
+    if (!el) return;
+    const order = ['English', 'తెలుగు', 'हिंदी'];
+    const idx = order.indexOf(el.textContent.trim());
+    const next = order[(idx + 1) % order.length];
+    el.textContent = next;
+    userProfile.language = next === 'English' ? 'en' : (next === 'తెలుగు' ? 'te' : 'hi');
+    const sel = document.getElementById('language-pref');
+    if (sel) sel.value = userProfile.language;
+}
+
+function initMap(lat, lng) {
+    const map = document.getElementById('map');
+    if (!map) return;
+    if (typeof lat !== 'number' || typeof lng !== 'number') {
+        map.innerHTML = '<div style="text-align:center;width:100%">Location not available</div>';
+        return;
+    }
+    map.innerHTML = `
+        <div style="text-align:center;width:100%">
+            <i class="fas fa-map-marker-alt" style="font-size:36px;color:#e74c3c"></i>
+            <div>Latitude: ${lat.toFixed(4)}, Longitude: ${lng.toFixed(4)}</div>
+            <div style="margin-top:8px">
+                <iframe width="100%" height="220" frameborder="0" src="https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed"></iframe>
+            </div>
+        </div>
+    `;
+}
+
+function updateLocation() {
+    if (!navigator.geolocation) {
+        showNotification('Geolocation not supported', 'warning');
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(
+        pos => { initMap(pos.coords.latitude, pos.coords.longitude); showNotification('Location updated'); },
+        () => showNotification('Unable to fetch location', 'error'),
+        { enableHighAccuracy: true, timeout: 8000 }
+    );
+}
+
+function savePreferences() {
+    const langSel = document.getElementById('language-pref');
+    const themeSel = document.getElementById('theme-pref');
+    if (langSel) userProfile.language = langSel.value;
+    if (themeSel) applyTheme(themeSel.value);
+    try { localStorage.setItem('senior_profile', JSON.stringify(userProfile)); } catch {}
+    showNotification('Preferences saved');
+}
+
+function updateInfo() {
+    // Save to local state and DB
+    userProfile.name = document.getElementById('profile-name-input').value.trim();
+    userProfile.age = document.getElementById('profile-age-input').value.trim();
+    userProfile.phone = document.getElementById('profile-phone-input').value.trim();
+    userProfile.address = document.getElementById('profile-address-input').value.trim();
+    try { localStorage.setItem('senior_profile', JSON.stringify(userProfile)); } catch {}
+    // push to DB
+    updateProfileToDB();
+}
+
+async function updateProfileToDB() {
+    // In a real app we would know senior_id from auth; here we use 'senior1'
+    const body = {
+        name: document.getElementById('profile-name').textContent || userProfile.name,
+        age: parseInt(document.getElementById('profile-age').textContent || userProfile.age) || null,
+        phone: document.getElementById('profile-phone').textContent || userProfile.phone,
+        address: document.getElementById('profile-address').textContent || userProfile.address
+    };
+    try {
+        const resp = await fetch('http://127.0.0.1:5000/api/senior/senior1', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', 'X-API-KEY': CLIENT_API_KEY },
+            body: JSON.stringify(body)
+        });
+        if (!resp.ok) throw new Error('Failed');
+        const j = await resp.json();
+        userProfile = {
+            ...userProfile,
+            name: j.name || userProfile.name,
+            age: j.age || userProfile.age,
+            phone: j.phone || userProfile.phone,
+            address: j.address || userProfile.address
+        };
+        try { localStorage.setItem('senior_profile', JSON.stringify(userProfile)); } catch {}
+        showNotification('Profile updated in database');
+        loadUserData();
+    } catch (e) {
+        showNotification('Failed to update profile in database', 'error');
+    }
+}
+
+function toggleRewards() {
+    const content = document.getElementById('rewards-content');
+    const arrow = document.getElementById('rewards-arrow');
+    if (!content) return;
+    content.classList.toggle('active');
+    if (arrow) arrow.classList.toggle('fa-rotate-180');
+}
+
+function submitFeedback() {
+    const type = document.getElementById('feedback-type');
+    const msg = document.getElementById('feedback-message');
+    if (!msg || !msg.value.trim()) { showNotification('Please enter your message', 'warning'); return; }
+    showNotification('Feedback submitted. Thank you!');
+    msg.value = '';
+}
+
+function showNotification(message, type = 'success') {
+    const notification = document.getElementById('notification');
+    const msg = document.getElementById('notification-message');
+    if (!notification || !msg) return;
+    msg.textContent = message;
+    notification.style.backgroundColor = type === 'error' ? '#e74c3c' : type === 'info' ? '#3498db' : type === 'warning' ? '#f39c12' : '#27ae60';
+    notification.style.display = 'block';
+    setTimeout(() => { notification.style.display = 'none'; }, 3000);
+}
+
+function cancelEmergency() {
+    if (confirm('Are you sure you want to cancel the emergency request?')) {
+        // Remove emergency info display
+        const emergencyInfo = document.querySelector('.emergency-info');
+        if (emergencyInfo) {
+            emergencyInfo.remove();
+        }
+        
+        // Stop button animation
+        const emergencyBtn = document.querySelector('.emergency-btn');
+        emergencyBtn.style.animation = 'pulse 2s infinite';
+        
+        // Update request status
+        const emergencyRequest = requests.find(r => r.type.includes('Emergency'));
+        if (emergencyRequest) {
+            emergencyRequest.status = 'Cancelled';
+            loadRequests();
+        }
+        
+        showNotification('Emergency request cancelled');
+    }
+}
+
+// Helper function to format time
+function formatTime(date) {
+    let hours = date.getHours();
+    let minutes = date.getMinutes();
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12; // the hour '0' should be '12'
+    minutes = minutes < 10 ? '0' + minutes : minutes;
+    return `${hours}:${minutes} ${ampm}`;
+}
+
+// Helper function to format date
+function formatDate(date) {
+    return date.toLocaleDateString('en-IN');
+}
+</script>
+</body>
+</html>

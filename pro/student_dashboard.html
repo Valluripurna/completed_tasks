@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student-TIME BANK</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+        }
+        
+        .dark-mode {
+            --primary-color: #4da6ff;
+            --secondary-color: #1a8cff;
+            --accent-color: #ff6b6b;
+            --light-color: #2d3748;
+            --dark-color: #f7fafc;
+            --bg-color: #1a202c;
+            --text-color: #f7fafc;
+            --card-bg: #2d3748;
+        }
+        
+        body {
+            background: url('https://scontent.fvga12-1.fna.fbcdn.net/v/t1.6435-9/190688137_963753101129184_4006383736965681022_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_ohc=r729OdmHiSkQ7kNvwFy4GN_&_nc_oc=AdnUgVKfZlVt1Y3Ut4X6VfNMRpgVMFNlO2dV5gl4W7MKBfw-NPKsFQ6DlPtCRXYrMvizLoLuoJgE-ZhWK8Qwy-ku&_nc_zt=23&_nc_ht=scontent.fvga12-1.fna&_nc_gid=FqvKwJ7cGvD_Dh4y45ef7w&oh=00_AfSc9QvRsw4Pml-wEBf4cRmxiN3JzCVHgA9jJqUfEnasIg&oe=68B44281') no-repeat center center fixed;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        header {
+            background-color: rgb(93, 240, 218);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .container {
+            width: 85%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 10px 0;
+            display: block;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: rgb(243, 249, 251);
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            z-index: 1001;
+            border-radius: 4px;
+            padding: 10px 0;
+            top: 100%;
+            left: 0;
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-content a {
+            padding: 10px 15px;
+            display: block;
+            color:rgb(101, 33, 133);
+        }
+        
+        .dropdown-content a:hover {
+            background-color: palevioletred;
+        }
+        
+        main {
+            margin-top: 100px;
+            padding: 20px;
+        }
+        
+        .hero {
+            background-color:none;
+            padding: 100px 0;
+            text-align: center;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero:not(.active) {
+            display: none;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-top: 100px;
+            color: rgb(241, 244, 244);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: rgb(243, 247, 247);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .dashboard {
+            display: none;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin-top: 40px;
+            padding: 40px 0;
+        }
+        
+        .dashboard.active {
+            display: grid;
+        }
+        
+        .profile-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            padding: 25px;
+            text-align: center;
+            color: var(--text-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid var(--light-color);
+            transition: transform 0.3s;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile-card h2 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .profile-card p {
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+        
+        .stats {
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .coin-counter {
+            background-color: #f9e79f;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #b7950b;
+        }
+        
+        .content-area {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content-area.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .task-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .task-title {
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--dark-color);
+        }
+        
+        .task-status {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .status-new {
+            background-color: #d4e6f1;
+            color: var(--primary-color);
+        }
+        
+        .status-upcoming {
+            background-color: #fdebd0;
+            color: #e67e22;
+        }
+        
+        .status-completed {
+            background-color: #d5f5e3;
+            color: #27ae60;
+        }
+        
+        .status-rejected {
+            background-color: #fadbd8;
+            color: #e74c3c;
+        }
+        
+        .task-details {
+            margin-bottom: 15px;
+        }
+        
+        .task-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        .btn-accept {
+            background-color: #27ae60;
+        }
+        
+        .btn-accept:hover {
+            background-color: #219955;
+        }
+        
+        .btn-reject {
+            background-color: #e74c3c;
+        }
+        
+        .btn-reject:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-secondary {
+            background-color: #95a5a6;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .gallery-item img, .gallery-item video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-caption {
+            padding: 15px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+        
+        .upload-area {
+            border: 2px dashed #ccc;
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            background-color: var(--card-bg);
+            transition: all 0.3s;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .interest-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-color);
+        }
+        
+        .interest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        .interest-card.selected {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .location-container {
+            height: 300px;
+            background-color: #eee;
+            border-radius: 8px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .location-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .location-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #27ae60;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+            z-index: 1001;
+            animation: slideIn 0.3s, fadeOut 0.5s 2.5s forwards;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        
+        /* Certifications Section */
+        .certifications-list {
+            margin-top: 20px;
+        }
+        
+        .certification-item {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+        
+        .certification-item:hover {
+            transform: translateY(-3px);
+        }
+        
+        .certification-info h4 {
+            margin: 0 0 5px 0;
+            color: var(--dark-color);
+        }
+        
+        .certification-info p {
+            margin: 0;
+            color: var(--text-color);
+            font-size: 14px;
+        }
+        
+        .certification-actions a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-left: 10px;
+            font-size: 14px;
+        }
+        
+        .certification-actions a:hover {
+            text-decoration: underline;
+        }
+        
+        .add-certification {
+            margin-top: 20px;
+        }
+        
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            color: var(--dark-color);
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .dark-mode-toggle i {
+            margin-right: 5px;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input, 
+        .form-group textarea, 
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, 
+        .form-group textarea:focus, 
+        .form-group select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Center content */
+        .center-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                width: 95%;
+            }
+            
+            nav ul li {
+                margin-left: 15px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Senior Connect</div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link" data-target="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-target="tasks">Tasks</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-link" data-target="profile">Profile</a>
+                        <div class="dropdown-content">
+                            <a href="#" class="nav-link" data-target="profile">My Profile</a>
+                            <a href="#" class="nav-link" data-target="interests">My Interests</a>
+                            <a href="#" class="nav-link" data-target="certifications">Certifications</a>
+                        </div>
+                    </li>
+                    <li><a href="#" class="nav-link" data-target="location">Location</a></li>
+                    <li><a href="#" class="nav-link" data-target="feedback">Feedback</a></li>
+                    <li>
+                        <button class="dark-mode-toggle" id="darkModeToggle">
+                            <i class="fas fa-moon"></i> Dark Mode
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <section class="hero active" id="home">
+            <h1>Welcome to Senior Connect</h1>
+            <p>Bridging generations through meaningful connections. Help seniors in your community while earning rewards and gaining valuable experience.</p>
+            <a href="#" class="btn nav-link" data-target="tasks">View Available Tasks</a>
+        </section>
+        
+        <div class="dashboard" id="dashboard">
+            <div class="profile-card">
+                <img src="" alt="Profile" class="profile-img" id="profileImage">
+                <h2 id="studentName">Loading...</h2>
+                <p id="studentGrade">Loading...</p>
+                
+                <div class="coin-counter">
+                    <div>Your Coins:</div>
+                    <div style="font-size: 24px;" id="coin-count">0</div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <span>Rating:</span>
+                        <span id="studentRating">0 ★</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Tasks Completed:</span>
+                        <span id="tasks-completed">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Hours Volunteered:</span>
+                        <span id="hours-volunteered">0.0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <!-- Profile Section -->
+                <div class="content-area center-content" id="profile">
+                    <h2 class="section-title">My Profile</h2>
+                    <div class="task-card">
+                        <h3>Personal Information</h3>
+                        <div class="form-group">
+                            <label><strong>Profile Picture:</strong></label>
+                            <input type="file" id="profilePicture" accept="image/*">
+                            <button class="btn btn-small" id="uploadProfilePic" style="margin-top: 10px;">Upload Picture</button>
+                        </div>
+                        <div class="form-group">
+                            <label><strong>Full Name:</strong></label>
+                            <input type="text" id="profileName">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><strong>Grade Level:</strong></label>
+                                <input type="text" id="profileGrade">
+                            </div>
+                            <div class="form-group">
+                                <label><strong>School:</strong></label>
+                                <input type="text" id="profileSchool">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><strong>Email:</strong></label>
+                                <input type="email" id="profileEmail">
+                            </div>
+                            <div class="form-group">
+                                <label><strong>Phone:</strong></label>
+                                <input type="tel" id="profilePhone">
+                            </div>
+                        </div>
+                        
+                        <div class="task-actions" style="justify-content: center; margin-top: 20px;">
+                            <button class="btn btn-accept" id="updateProfile">Update Profile</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Certifications Section -->
+                <div class="content-area" id="certifications">
+                    <h2 class="section-title">My Certifications</h2>
+                    <p>Manage your certifications and training that qualify you for specific tasks.</p>
+                    
+                    <div class="add-certification">
+                        <h3>Add New Certification</h3>
+                        <div class="task-card">
+                            <div class="task-details">
+                                <div class="form-group">
+                                    <label><strong>Certification Name:</strong></label>
+                                    <input type="text" id="cert-name" placeholder="e.g., First Aid Certified">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label><strong>Issuing Organization:</strong></label>
+                                    <input type="text" id="cert-org" placeholder="e.g., Red Cross">
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label><strong>Issue Date:</strong></label>
+                                        <input type="date" id="cert-issue">
+                                    </div>
+                                    <div class="form-group">
+                                        <label><strong>Expiration Date:</strong></label>
+                                        <input type="date" id="cert-expire">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label><strong>Upload Certification:</strong></label>
+                                    <input type="file" id="cert-file">
+                                </div>
+                            </div>
+                            <div class="task-actions">
+                                <button class="btn btn-accept" id="submit-certification">Submit Certification</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">My Certifications</h3>
+                    <div class="certifications-list" id="certificationsList">
+                        <!-- Certifications will be loaded dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Tasks Section -->
+                <div class="content-area" id="tasks">
+                    <h2 class="section-title">Task Management</h2>
+                    <div id="tasksContainer">
+                        <!-- Tasks will be loaded dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Interests Section -->
+                <div class="content-area" id="interests">
+                    <h2 class="section-title">My Interests</h2>
+                    <p>Select the types of tasks you're interested in to help us match you with the right opportunities.</p>
+                    
+                    <div class="interests-grid" id="interestsGrid">
+                        <div class="interest-card" data-interest="grocery">
+                            <h3>Grocery Shopping</h3>
+                            <p>Help with weekly shopping trips</p>
+                        </div>
+                        <div class="interest-card" data-interest="tech">
+                            <h3>Tech Assistance</h3>
+                            <p>Help with phones, computers, etc.</p>
+                        </div>
+                        <div class="interest-card" data-interest="medical">
+                            <h3>Medical Appointments</h3>
+                            <p>Accompany to doctor visits</p>
+                        </div>
+                        <div class="interest-card" data-interest="social">
+                            <h3>Social Visits</h3>
+                            <p>Spending quality time together</p>
+                        </div>
+                        <div class="interest-card" data-interest="bank">
+                            <h3>Bank Visits</h3>
+                            <p>Assist with financial errands</p>
+                        </div>
+                        <div class="interest-card" data-interest="housework">
+                            <h3>Light Housework</h3>
+                            <p>Help with household tasks</p>
+                        </div>
+                        <div class="interest-card" data-interest="reading">
+                            <h3>Reading Assistance</h3>
+                            <p>Help with mail, books, etc.</p>
+                        </div>
+                        <div class="interest-card" data-interest="transport">
+                            <h3>Transportation</h3>
+                            <p>Drive to appointments/errands</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px; text-align: center;">
+                        <button class="btn" id="save-interests">Save Preferences</button>
+                    </div>
+                </div>
+                
+                <!-- Location Section -->
+                <div class="content-area" id="location">
+                    <h2 class="section-title">Location Sharing</h2>
+                    <p>Share your live location when assisting seniors for safety and coordination purposes.</p>
+                    
+                    <div class="location-container">
+                        <div id="map" style="width: 100%; height: 100%;"></div>
+                        <button class="btn location-btn" id="share-location">Share My Location</button>
+                    </div>
+                    
+                    <div class="task-card" style="margin-top: 20px;">
+                        <h3>Location Sharing History</h3>
+                        <div class="task-details" id="locationHistory">
+                            <!-- Location history will be loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Feedback Section -->
+                <div class="content-area center-content" id="feedback">
+                    <h2 class="section-title">Show Your Work</h2>
+                    <p>Upload photos and feedback from your completed tasks to document your volunteer work.</p>
+                    
+                    <div class="task-card">
+                        <h3>Submit Feedback for Completed Task</h3>
+                        <div class="task-details">
+                            <div class="form-group">
+                                <label><strong>Select Completed Task:</strong></label>
+                                <select id="completedTaskSelect" class="form-control">
+                                    <option value="">-- Select a task --</option>
+                                    <!-- Options will be loaded dynamically -->
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><strong>Time Spent (hours):</strong></label>
+                                <input type="number" id="time-spent" min="0.5" max="8" step="0.5" value="2" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><strong>Upload Photo Proof:</strong></label>
+                                <input type="file" id="photo-proof" accept="image/*" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><strong>Upload Short Video (optional):</strong></label>
+                                <input type="file" id="video-proof" accept="video/*" class="form-control">
+                                <small>Max 1 minute duration</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><strong>Your Feedback:</strong></label>
+                                <textarea rows="4" id="task-feedback" class="form-control" placeholder="Describe your experience helping the senior..."></textarea>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-accept" id="submit-feedback">Submit Feedback</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="student-dashboard-page" class="page">
+    <h2>Your Assigned Tasks</h2>
+    <div id="student-task-list" class="task-list">
+        <!-- Tasks will be loaded here -->
+    </div>
+    
+    <h3>Available Tasks</h3>
+    <div id="available-tasks-list" class="task-list">
+        <!-- Available tasks will be loaded here -->
+    </div>
+</div>
+    </main>
+    
+    <div class="notification" id="notification">
+        Notification message
+    </div>
+    
+    <script>
+        // Global student ID - would normally come from authentication
+        const studentId = 'student123';
+        
+    // API endpoints (student backend runs on 5001)
+    const API_BASE = 'http://localhost:5001/api';
+        const ENDPOINTS = {
+            profile: `${API_BASE}/students/${studentId}`,
+            tasks: `${API_BASE}/tasks`,
+            certifications: `${API_BASE}/certifications`,
+            location: `${API_BASE}/location`,
+            interests: `${API_BASE}/interests`
+        };
+
+        // --- Added: lightweight mock fallback when network fetch fails ---
+        let MOCK_MODE = false;
+        let mockStudent = {
+            id: studentId,
+            name: 'Alex Student',
+            grade: '11',
+            coins: 120,
+            rating: 4.8,
+            completed_tasks: 5,
+            hours_volunteered: 12.5,
+            profile_image: 'https://via.placeholder.com/120'
+        };
+        let mockCerts = [
+            { id: 'mock-cert-1', name: 'First Aid Certified', organization: 'Red Cross', issue_date: new Date().toISOString(), expiry_date: null }
+        ];
+        let mockTasks = {
+            new: [
+                { id: 'task1', title: 'Grocery Shopping', senior_info: 'Mrs. Smith', location: '123 Main St', phone: '555-0101', details: 'Pick up weekly groceries', scheduled_time: new Date().toISOString(), coins: 10 }
+            ],
+            upcoming: [],
+            completed: [
+                { id: 'completed1', title: 'Tech Assistance', senior_info: 'Mr. Lee', completed_date: new Date().toISOString(), time_spent: 2, coins_earned: 15, feedback: 'All good', rating: 5 }
+            ]
+        };
+        let mockInterests = ['tech', 'social'];
+        let mockLocationHistory = [];
+
+        // Fallback handler that returns Response-like objects with ok and json() for the existing code paths.
+        async function fetchWithFallback(url, options = {}) {
+            // Mark mock mode and notify user once
+            if (!MOCK_MODE) {
+                MOCK_MODE = true;
+                // showNotification is declared later in the file; function declarations are hoisted so this call is safe
+                showNotification('Offline mode: using local mock data (backend unreachable).');
+                console.warn('Using mock fallback for', url);
+            }
+
+            const method = (options && options.method) ? options.method.toUpperCase() : 'GET';
+
+            // Helper to return a simulated Response-like object
+            const resp = payload => ({ ok: true, json: async () => payload });
+
+            try {
+                // Profile endpoints
+                if (url.includes('/students') && url.endsWith('/picture') && method === 'POST') {
+                    // handle FormData -> profile picture
+                    let file = null;
+                    if (options.body && typeof options.body.get === 'function') {
+                        file = options.body.get('profile_pic') || options.body.get('file') || options.body.get('photo') || options.body.get('video');
+                    }
+                    const imageUrl = file ? URL.createObjectURL(file) : 'https://via.placeholder.com/120';
+                    mockStudent.profile_image = imageUrl;
+                    return resp({ profile_image: imageUrl });
+                }
+                if (url.includes('/students') && method === 'GET') {
+                    return resp(mockStudent);
+                }
+                if (url.includes('/students') && method === 'PUT') {
+                    try {
+                        const body = JSON.parse(options.body || '{}');
+                        Object.assign(mockStudent, body);
+                    } catch (e) { /* ignore parse errors */ }
+                    return resp(mockStudent);
+                }
+
+                // Certifications
+                if (url.includes('/certifications') && method === 'GET') {
+                    return resp(mockCerts);
+                }
+                if (url.includes('/certifications') && method === 'POST') {
+                    let body = {};
+                    try { body = JSON.parse(options.body || '{}'); } catch (e) {}
+                    const newCert = { id: 'mock-cert-' + Date.now(), ...body };
+                    mockCerts.push(newCert);
+                    return resp(newCert);
+                }
+                // Tasks
+                if (url.includes('/tasks') && method === 'GET') {
+                    return resp(mockTasks);
+                }
+
+                // Interests
+                if (url.includes('/interests') && method === 'GET') {
+                    return resp(mockInterests);
+                }
+                if (url.includes('/interests') && method === 'PUT') {
+                    try {
+                        const body = JSON.parse(options.body || '{}');
+                        mockInterests = body.interests || mockInterests;
+                    } catch (e) {}
+                    return resp({ success: true });
+                }
+
+                // Location
+                if (url.includes('/location') && method === 'GET') {
+                    return resp(mockLocationHistory);
+                }
+                if (url.includes('/location') && method === 'POST') {
+                    try {
+                        const body = JSON.parse(options.body || '{}');
+                        mockLocationHistory.unshift({
+                            timestamp: Date.now(),
+                            latitude: body.lat || body.latitude || 0,
+                            longitude: body.lng || body.longitude || 0,
+                            accuracy: body.accuracy || null
+                        });
+                    } catch (e) {}
+                    return resp({ success: true });
+                }
+
+                // Generic fallback for uploads (FormData) and other POSTs
+                if (method === 'POST' || method === 'PUT') {
+                    return resp({ success: true });
+                }
+
+                // Default empty payload
+                return resp({});
+            } catch (err) {
+                console.error('Mock fallback error for', url, err);
+                return resp({});
+            }
+        }
+
+        // Simple client-side API key for demo; match server API_KEY or set env var
+    const CLIENT_API_KEY = 'devkey';
+
+        // Monkey-patch window.fetch to attempt the network, then fall back to the mock handler on failure.
+        // This keeps the rest of the code unchanged (it continues calling fetch(...)).
+        const _originalFetch = window.fetch.bind(window);
+        window.fetch = async function(url, options = {}) {
+            // Inject API key header for state-changing requests so we don't have to
+            // add X-API-KEY in every single fetch call.
+            try {
+                const method = (options.method || 'GET').toUpperCase();
+                options.headers = options.headers || {};
+                // Normalize header keys when checking
+                const hasKey = Object.keys(options.headers).some(k => k.toLowerCase() === 'x-api-key');
+                if (['POST', 'PUT', 'DELETE'].includes(method) && !hasKey) {
+                    options.headers['X-API-KEY'] = CLIENT_API_KEY;
+                }
+                return await _originalFetch(url, options);
+            } catch (err) {
+                // network failed (CORS, server down, file://) -> use local mock fallback
+                // Ensure fallback also receives headers
+                options = options || {};
+                const method = (options.method || 'GET').toUpperCase();
+                options.headers = options.headers || {};
+                const hasKey = Object.keys(options.headers).some(k => k.toLowerCase() === 'x-api-key');
+                if (['POST', 'PUT', 'DELETE'].includes(method) && !hasKey) {
+                    options.headers['X-API-KEY'] = CLIENT_API_KEY;
+                }
+                return await fetchWithFallback(url, options);
+            }
+        };
+
+    // Fetch student data from backend
+        async function fetchStudentData() {
+            try {
+        const response = await fetch(`${API_BASE}/students/${studentId}`, { headers: { 'X-API-KEY': CLIENT_API_KEY } });
+                if (!response.ok) throw new Error('Failed to fetch profile');
+                return await response.json();
+            } catch (error) {
+                console.error('Error fetching student data:', error);
+                showNotification('Failed to load profile data', true);
+                return null;
+            }
+        }
+
+        // Update student data in backend
+        async function updateStudentData(data) {
+            try {
+                const response = await fetch(`${API_BASE}/students/${studentId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-API-KEY': CLIENT_API_KEY
+                    },
+                    body: JSON.stringify(data)
+                });
+                if (!response.ok) throw new Error('Failed to update profile');
+                return await response.json();
+            } catch (error) {
+                console.error('Error updating student data:', error);
+                showNotification('Failed to update profile', true);
+                return null;
+            }
+        }
+
+        // Load tasks and render
+        async function loadTasks() {
+            try {
+                const resp = await fetch(`${API_BASE}/tasks/${studentId}`);
+                const data = await resp.json();
+                renderTasks(data);
+            } catch (err) {
+                console.error('Load tasks error', err);
+                showNotification('Failed to load tasks', true);
+            }
+        }
+
+        function createTaskCard(task, status) {
+            const div = document.createElement('div');
+            div.className = 'task-card';
+            div.innerHTML = `
+                <div class="task-header">
+                    <div class="task-title">${task.title}</div>
+                    <div class="task-status ${status === 'new' ? 'status-new' : status === 'upcoming' ? 'status-upcoming' : 'status-completed'}">${status}</div>
+                </div>
+                <div class="task-details">${task.details || ''}</div>
+                <div class="task-actions">`;
+            if (status === 'new') {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-accept btn-small';
+                btn.textContent = 'Accept';
+                btn.onclick = () => acceptTask(task.id);
+                div.querySelector('.task-actions').appendChild(btn);
+            }
+            if (status === 'upcoming') {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-secondary btn-small';
+                btn.textContent = 'Mark Complete';
+                btn.onclick = () => prepareFeedback(task.id);
+                div.querySelector('.task-actions').appendChild(btn);
+            }
+            div.innerHTML += '</div>';
+            return div;
+        }
+
+        function renderTasks(data) {
+            const container = document.getElementById('tasksContainer');
+            container.innerHTML = '';
+            if (!data) return;
+            const { new: newTasks, upcoming, completed } = data;
+            const sectionNew = document.createElement('div');
+            sectionNew.innerHTML = '<h3>Available Tasks</h3>';
+            newTasks.forEach(t => sectionNew.appendChild(createTaskCard(t, 'new')));
+            const sectionUpcoming = document.createElement('div');
+            sectionUpcoming.innerHTML = '<h3>Your Assigned Tasks <span style="float:right"><label style="font-weight:normal"><input type="checkbox" id="emergencyToggle"> Emergency Mode</label></span></h3>';
+            upcoming.forEach(t => sectionUpcoming.appendChild(createTaskCard(t, 'upcoming')));
+            const sectionCompleted = document.createElement('div');
+            sectionCompleted.innerHTML = '<h3>Completed Tasks</h3>';
+            completed.forEach(t => sectionCompleted.appendChild(createTaskCard(t, 'completed')));
+            container.appendChild(sectionNew);
+            container.appendChild(sectionUpcoming);
+            container.appendChild(sectionCompleted);
+
+            // Emergency broadcast: when toggled, share location and notify
+            const toggle = document.getElementById('emergencyToggle');
+            if (toggle) {
+                toggle.onchange = async (e) => {
+                    if (e.target.checked) {
+                        try {
+                            // Attempt to get location and share to backend
+                            const pos = await new Promise((res, rej) => {
+                                if (!navigator.geolocation) return rej(new Error('no geo'));
+                                navigator.geolocation.getCurrentPosition(p => res(p), err => rej(err), { enableHighAccuracy: true, timeout: 8000 });
+                            });
+                            await fetch(`${API_BASE}/location`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json', 'X-API-KEY': CLIENT_API_KEY },
+                                body: JSON.stringify({ studentId, latitude: pos.coords.latitude, longitude: pos.coords.longitude, accuracy: pos.coords.accuracy, timestamp: new Date().toISOString() })
+                            });
+                            showNotification('Emergency mode ON. Nearby students alerted.');
+                        } catch (err) {
+                            showNotification('Could not share emergency location', true);
+                        }
+                    } else {
+                        showNotification('Emergency mode OFF');
+                    }
+                };
+            }
+        }
+
+        async function acceptTask(taskId) {
+            try {
+                const resp = await fetch(`${API_BASE}/tasks/${taskId}/accept`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-API-KEY': CLIENT_API_KEY },
+                    body: JSON.stringify({ studentId })
+                });
+                const j = await resp.json();
+                if (!resp.ok) throw new Error(j.error || 'Accept failed');
+                showNotification('Task accepted');
+                // Refresh all task views
+                await loadTasks();
+                await populateTasks();
+                await loadStudentTasks();
+            } catch (err) {
+                console.error('Accept error', err);
+                showNotification('Failed to accept task', true);
+            }
+        }
+
+        function prepareFeedback(taskId) {
+            const select = document.getElementById('completedTaskSelect');
+            select.innerHTML = '<option value="">-- Select a task --</option>' + `<option value="${taskId}">${taskId}</option>`;
+            showNotification('Select the task in Feedback section to submit completion.');
+            // navigate to feedback
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.getElementById('feedback').classList.add('active');
+        }
+
+        async function submitFeedback() {
+            const select = document.getElementById('completedTaskSelect');
+            const taskId = select.value;
+            if (!taskId) { showNotification('Select a completed task first', true); return; }
+            const timeSpent = parseFloat(document.getElementById('time-spent').value) || 0;
+            const feedback = document.getElementById('task-feedback').value || '';
+            
+            // Disable the submit button during submission
+            const submitButton = document.getElementById('submit-feedback');
+            const originalText = submitButton.textContent;
+            submitButton.textContent = 'Submitting...';
+            submitButton.disabled = true;
+            
+            try {
+                const resp = await fetch(`${API_BASE}/tasks/${taskId}/feedback`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-API-KEY': CLIENT_API_KEY },
+                    body: JSON.stringify({ studentId, timeSpent, feedback, rating: 5 })
+                });
+                const j = await resp.json();
+                if (!resp.ok) throw new Error(j.error || 'Feedback failed');
+                showNotification('Feedback submitted successfully');
+                
+                // Refresh tasks but don't reset the form
+                await loadTasks();
+                await populateCompletedTasksSelect(); // Refresh the dropdown
+            } catch (err) {
+                console.error('Feedback error', err);
+                showNotification('Failed to submit feedback', true);
+            } finally {
+                // Re-enable the submit button
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            }
+        }
+
+        // wire submit feedback button
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('submit-feedback').addEventListener('click', submitFeedback);
+            loadTasks();
+        });
+
+        // Upload profile picture
+        async function uploadProfilePicture(file) {
+            try {
+                const formData = new FormData();
+                formData.append('profile_pic', file);
+                    const response = await fetch(`${API_BASE}/students/${studentId}/picture`, {
+                        method: 'POST',
+                        headers: {
+                            'X-API-KEY': CLIENT_API_KEY
+                        },
+                        body: formData
+                    });
+                
+                if (!response.ok) throw new Error('Failed to upload picture');
+                return await response.json();
+            } catch (error) {
+                console.error('Error uploading profile picture:', error);
+                showNotification('Failed to upload profile picture', true);
+                return null;
+            }
+        }
+
+        // Get current location
+        function getCurrentLocation() {
+            return new Promise((resolve, reject) => {
+                if (!navigator.geolocation) {
+                    reject(new Error('Geolocation is not supported by this browser'));
+                    return;
+                }
+                
+                navigator.geolocation.getCurrentPosition(
+                    position => resolve({
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude,
+                        accuracy: position.coords.accuracy
+                    }),
+                    error => reject(error)
+                );
+            });
+        }
+
+        // Initialize the dashboard
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Load student data
+            const data = await fetchStudentData();
+            if (data) {
+                populateProfile(data);
+                await populateCertifications();
+                await populateTasks();
+                await populateInterests();
+                await populateLocationHistory();
+                await populateCompletedTasksSelect();
+            }
+            
+            // Initialize event listeners
+            initializeEventListeners();
+        });
+
+        // Populate profile section with dynamic data
+        function populateProfile(data) {
+            document.getElementById('studentName').textContent = data.name || 'Not provided';
+            document.getElementById('studentGrade').textContent = data.grade || 'Not provided';
+            document.getElementById('coin-count').textContent = data.coins ? data.coins.toLocaleString() : '0';
+            document.getElementById('studentRating').textContent = data.rating ? `${data.rating} ★` : '0 ★';
+            document.getElementById('tasks-completed').textContent = data.completed_tasks || '0';
+            document.getElementById('hours-volunteered').textContent = data.hours_volunteered ? data.hours_volunteered.toFixed(1) : '0.0';
+            
+            // Set profile image
+            if (data.profile_image) {
+                document.getElementById('profileImage').src = data.profile_image;
+            }
+            
+            // Profile form
+            document.getElementById('profileName').value = data.name || '';
+            document.getElementById('profileGrade').value = data.grade || '';
+            document.getElementById('profileSchool').value = data.school || '';
+            document.getElementById('profileEmail').value = data.email || '';
+            document.getElementById('profilePhone').value = data.phone || '';
+        }
+
+        // Populate certifications
+        async function populateCertifications() {
+            try {
+                const response = await fetch(`${API_BASE}/certifications/${studentId}`, { headers: { 'X-API-KEY': CLIENT_API_KEY } });
+                if (!response.ok) throw new Error('Failed to fetch certifications');
+                const certifications = await response.json();
+                
+                const container = document.getElementById('certificationsList');
+                container.innerHTML = '';
+                
+                if (certifications.length === 0) {
+                    container.innerHTML = '<p>No certifications added yet.</p>';
+                    return;
+                }
+                
+                certifications.forEach(cert => {
+                    const certItem = document.createElement('div');
+                    certItem.className = 'certification-item';
+                    certItem.innerHTML = `
+                        <div class="certification-info">
+                            <h4>${cert.name}</h4>
+                            <p>Issued: ${new Date(cert.issue_date).toLocaleDateString()} ${cert.expiry_date ? '| Expires: ' + new Date(cert.expiry_date).toLocaleDateString() : '| Does not expire'}</p>
+                            <p>${cert.organization} ${cert.cert_number ? '# ' + cert.cert_number : ''}</p>
+                        </div>
+                        <div class="certification-actions">
+                            <a href="#" class="view-certification" data-id="${cert.id}">View</a>
+                            ${cert.expiry_date ? `<a href="#" class="renew-certification" data-id="${cert.id}">Renew</a>` : ''}
+                        </div>
+                    `;
+                    container.appendChild(certItem);
+                });
+            } catch (error) {
+                console.error('Error loading certifications:', error);
+                showNotification('Failed to load certifications', true);
+            }
+        }
+        async function loadStudentTasks() {
+    try {
+                const response = await fetch(`${API_BASE}/tasks/${studentId}`);
+        const tasks = await response.json();
+        
+        if (response.ok) {
+            const taskList = document.getElementById('student-task-list');
+            taskList.innerHTML = '';
+            
+            if (tasks.length === 0) {
+                taskList.innerHTML = '<p>No tasks assigned to you yet.</p>';
+                return;
+            }
+            
+            tasks.forEach(task => {
+                const taskItem = document.createElement('div');
+                taskItem.className = 'task-item';
+                taskItem.innerHTML = `
+                    <h3>${task.type}</h3>
+                    <p><strong>Senior:</strong> ${task.senior_name} (${task.senior_phone})</p>
+                    <p><strong>When:</strong> ${task.preferred_date} at ${task.preferred_time}</p>
+                    ${task.details ? `<p><strong>Details:</strong> ${task.details}</p>` : ''}
+                    <div class="task-actions">
+                        <button class="btn" onclick="completeTask('${task.id}')">Mark Complete</button>
+                        <button class="btn btn-outline" onclick="cancelTask('${task.id}')">Cancel</button>
+                    </div>
+                `;
+                taskList.appendChild(taskItem);
+            });
+        }
+    } catch (error) {
+        console.error('Error loading tasks:', error);
+    }
+}
+
+async function completeTask(taskId) {
+    // Instead of directly calling a server 'complete' action, open the feedback flow
+    // so the student can submit time spent / photos / feedback. This keeps behavior
+    // consistent with the student backend which expects feedback to mark completion.
+    prepareFeedback(taskId);
+}
+
+        // Populate tasks
+        async function populateTasks() {
+            try {
+                const response = await fetch(`${API_BASE}/tasks/${studentId}`, { headers: { 'X-API-KEY': CLIENT_API_KEY } });
+                if (!response.ok) throw new Error('Failed to fetch tasks');
+                const tasks = await response.json();
+                
+                const container = document.getElementById('tasksContainer');
+                container.innerHTML = '';
+                
+                // New Tasks
+                if (tasks.new && tasks.new.length > 0) {
+                    container.innerHTML += `<h3>New Task Requests</h3>`;
+                    tasks.new.forEach(task => {
+                        container.innerHTML += createTaskCard(task, 'new');
+                    });
+                }
+                
+                // Upcoming Tasks
+                if (tasks.upcoming && tasks.upcoming.length > 0) {
+                    container.innerHTML += `<h3 style="margin-top: 30px;">Upcoming Tasks</h3>`;
+                    tasks.upcoming.forEach(task => {
+                        container.innerHTML += createTaskCard(task, 'upcoming');
+                    });
+                }
+                
+                // Completed Tasks
+                if (tasks.completed && tasks.completed.length > 0) {
+                    container.innerHTML += `<h3 style="margin-top: 30px;">Completed Tasks</h3>`;
+                    tasks.completed.forEach(task => {
+                        container.innerHTML += createTaskCard(task, 'completed');
+                    });
+                }
+                
+                if ((!tasks.new || tasks.new.length === 0) && 
+                    (!tasks.upcoming || tasks.upcoming.length === 0) && 
+                    (!tasks.completed || tasks.completed.length === 0)) {
+                    container.innerHTML = '<p>No tasks available at this time.</p>';
+                }
+            } catch (error) {
+                console.error('Error loading tasks:', error);
+                showNotification('Failed to load tasks', true);
+            }
+        }
+
+        // Create task card HTML
+        function createTaskCard(task, status) {
+            let actions = '';
+            
+            if (status === 'new') {
+                actions = `
+                    <a href="#" class="btn btn-small btn-accept accept-task" data-task="${task.id}" data-coins="${task.coins}">Accept</a>
+                    <a href="#" class="btn btn-small btn-reject reject-task" data-task="${task.id}">Reject</a>
+                `;
+            } else if (status === 'upcoming') {
+                actions = `
+                    <a href="#" class="btn btn-small btn-secondary view-task" data-task="${task.id}">View Details</a>
+                    <a href="#" class="btn btn-small btn-reject cancel-task" data-task="${task.id}">Cancel</a>
+                `;
+            } else if (status === 'completed') {
+                actions = `
+                    <a href="#" class="btn btn-small btn-secondary view-proof" data-task="${task.id}">View Proof</a>
+                `;
+            }
+            
+            let details = '';
+            // Try to parse senior_info JSON for richer display
+            let seniorDisplay = '';
+            try {
+                if (task.senior_info && typeof task.senior_info === 'string' && task.senior_info.trim().startsWith('{')) {
+                    const si = JSON.parse(task.senior_info);
+                    seniorDisplay = [si.name, si.phone].filter(Boolean).join(' | ');
+                }
+            } catch (e) { /* ignore */ }
+            const whenStr = task.scheduled_time ? new Date(task.scheduled_time).toLocaleString() : '';
+            const locationStr = task.location || '';
+            if (status === 'completed') {
+                details = `
+                    <p><strong>Senior:</strong> ${seniorDisplay || task.senior_info || ''}</p>
+                    <p><strong>Date:</strong> ${new Date(task.completed_date).toLocaleDateString()}</p>
+                    <p><strong>Time Spent:</strong> ${task.time_spent} hours (${task.coins_earned} coins earned)</p>
+                    ${task.feedback ? `<p><strong>Feedback:</strong> "${task.feedback}" ${'★'.repeat(task.rating)}</p>` : ''}
+                `;
+            } else {
+                details = `
+                    <p><strong>Senior:</strong> ${seniorDisplay || task.senior_info || ''}</p>
+                    ${locationStr ? `<p><strong>Location:</strong> ${locationStr}</p>` : ''}
+                    ${task.details ? `<p><strong>Details:</strong> ${task.details}</p>` : ''}
+                    ${whenStr ? `<p><strong>When:</strong> ${whenStr}</p>` : ''}
+                `;
+            }
+            
+            return `
+                <div class="task-card" id="task-${task.id}">
+                    <div class="task-header">
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-status status-${status}">${status.charAt(0).toUpperCase() + status.slice(1)}</div>
+                    </div>
+                    <div class="task-details">
+                        ${details}
+                    </div>
+                    <div class="task-actions">
+                        ${actions}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Populate interests
+        async function populateInterests() {
+            try {
+                const response = await fetch(`${API_BASE}/interests/${studentId}`, { headers: { 'X-API-KEY': CLIENT_API_KEY } });
+                if (!response.ok) throw new Error('Failed to fetch interests');
+                const interests = await response.json();
+                
+                const interestCards = document.querySelectorAll('.interest-card');
+                interestCards.forEach(card => {
+                    const interest = card.getAttribute('data-interest');
+                    if (interests.includes(interest)) {
+                        card.classList.add('selected');
+                    }
+                });
+            } catch (error) {
+                console.error('Error loading interests:', error);
+                showNotification('Failed to load interests', true);
+            }
+        }
+
+        // Populate location history
+        async function populateLocationHistory() {
+            try {
+                const response = await fetch(`${API_BASE}/location/${studentId}`, {
+                    headers: { 'X-API-KEY': CLIENT_API_KEY }
+                });
+                if (!response.ok) throw new Error('Failed to fetch location history');
+                const history = await response.json();
+                
+                const container = document.getElementById('locationHistory');
+                
+                if (history.length === 0) {
+                    container.innerHTML = '<p>No location sharing history yet.</p>';
+                    return;
+                }
+                
+                let html = '';
+                history.forEach(item => {
+                    const date = new Date(item.timestamp);
+                    html += `
+                        <p><strong>Last Shared:</strong> ${date.toLocaleDateString()} at ${date.toLocaleTimeString()}</p>
+                        <p><strong>Coordinates:</strong> ${item.latitude.toFixed(4)}, ${item.longitude.toFixed(4)}</p>
+                        <p><strong>Accuracy:</strong> ${item.accuracy ? item.accuracy.toFixed(2) + ' meters' : 'Unknown'}</p>
+                    `;
+                });
+                
+                container.innerHTML = html;
+                
+                // Initialize map with the most recent location
+                if (history.length > 0) {
+                    initMap(history[0].latitude, history[0].longitude);
+                }
+            } catch (error) {
+                console.error('Error loading location history:', error);
+                showNotification('Failed to load location history', true);
+            }
+        }
+
+        // Populate completed tasks select for feedback
+        async function populateCompletedTasksSelect() {
+            try {
+                const response = await fetch(`${API_BASE}/tasks/${studentId}`, {
+                    headers: { 'X-API-KEY': CLIENT_API_KEY }
+                });
+                if (!response.ok) throw new Error('Failed to fetch tasks');
+                const tasks = await response.json();
+                
+                const select = document.getElementById('completedTaskSelect');
+                select.innerHTML = '<option value="">-- Select a task --</option>';
+                
+                // Add completed tasks
+                if (tasks.completed && tasks.completed.length > 0) {
+                    tasks.completed.forEach(task => {
+                        const option = document.createElement('option');
+                        option.value = task.id;
+                        option.textContent = `${task.title} with ${task.senior_info} (${new Date(task.completed_date).toLocaleDateString()})`;
+                        select.appendChild(option);
+                    });
+                }
+                
+                // Add all upcoming tasks (including arrived)
+                if (tasks.upcoming && tasks.upcoming.length > 0) {
+                    tasks.upcoming.forEach(task => {
+                        const option = document.createElement('option');
+                        option.value = task.id;
+                        option.textContent = `${task.title} with ${task.senior_info} (${task.status === 'arrived' ? 'Arrived' : 'Upcoming'})`;
+                        select.appendChild(option);
+                    });
+                }
+                
+                // Add new tasks
+                if (tasks.new && tasks.new.length > 0) {
+                    tasks.new.forEach(task => {
+                        const option = document.createElement('option');
+                        option.value = task.id;
+                        option.textContent = `${task.title} with ${task.senior_info} (New)`;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading completed tasks:', error);
+                showNotification('Failed to load completed tasks', true);
+            }
+        }
+
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('data-target');
+                    
+                    // Show/hide home vs dashboard
+                    const home = document.getElementById('home');
+                    const dashboard = document.getElementById('dashboard');
+                    
+                    if (targetId === 'home') {
+                        home.classList.add('active');
+                        dashboard.classList.remove('active');
+                    } else {
+                        home.classList.remove('active');
+                        dashboard.classList.add('active');
+                        
+                        // Hide all content areas
+                        document.querySelectorAll('.content-area').forEach(area => {
+                            area.classList.remove('active');
+                        });
+                        
+                        // Show target content area
+                        document.getElementById(targetId).classList.add('active');
+                    }
+                });
+            });
+            
+            // Dark mode toggle
+            document.getElementById('darkModeToggle').addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                
+                // Update icon and text
+                const icon = this.querySelector('i');
+                if (document.body.classList.contains('dark-mode')) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                    this.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                } else {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                    this.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                }
+            });
+            
+            // Profile picture upload
+            document.getElementById('uploadProfilePic').addEventListener('click', async function() {
+                const fileInput = document.getElementById('profilePicture');
+                if (fileInput.files.length === 0) {
+                    showNotification('Please select a picture first', true);
+                    return;
+                }
+                
+                const result = await uploadProfilePicture(fileInput.files[0]);
+                if (result && result.profile_image) {
+                    document.getElementById('profileImage').src = result.profile_image;
+                    showNotification('Profile picture updated successfully!');
+                }
+            });
+            
+            // Update profile
+            document.getElementById('updateProfile').addEventListener('click', async function(e) {
+                e.preventDefault();
+                const updatedData = {
+                    name: document.getElementById('profileName').value,
+                    grade: document.getElementById('profileGrade').value,
+                    school: document.getElementById('profileSchool').value,
+                    email: document.getElementById('profileEmail').value,
+                    phone: document.getElementById('profilePhone').value
+                };
+                
+                const result = await updateStudentData(updatedData);
+                if (result) {
+                    populateProfile(result);
+                    showNotification('Profile updated successfully!');
+                }
+            });
+            
+            // Task management
+            document.addEventListener('click', async function(e) {
+                // Accept task
+                if (e.target.classList.contains('accept-task')) {
+                    e.preventDefault();
+                    const taskId = e.target.getAttribute('data-task');
+                    const coins = parseInt(e.target.getAttribute('data-coins') || '0');
+                    
+                    try {
+                        const response = await fetch(`${API_BASE}/tasks/${taskId}/accept`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-API-KEY': CLIENT_API_KEY
+                            },
+                            body: JSON.stringify({ studentId })
+                        });
+                        
+                        if (!response.ok) throw new Error('Failed to accept task');
+                        
+                        // Refresh tasks
+                        await populateTasks();
+                        await loadStudentTasks(); // Also refresh the other task view
+                        showNotification(`Task accepted! You'll earn ${coins} coins upon completion.`);
+                    } catch (error) {
+                        console.error('Error accepting task:', error);
+                        showNotification('Failed to accept task', true);
+                    }
+                }
+                
+                // Reject or cancel task
+                if (e.target.classList.contains('reject-task') || e.target.classList.contains('cancel-task')) {
+                    e.preventDefault();
+                    const taskId = e.target.getAttribute('data-task');
+                    const action = e.target.classList.contains('cancel-task') ? 'cancel' : 'reject';
+                    
+                    try {
+                        const response = await fetch(`${API_BASE}/tasks/${taskId}/${action}`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-API-KEY': CLIENT_API_KEY
+                            },
+                            body: JSON.stringify({ studentId })
+                        });
+                        
+                        if (!response.ok) throw new Error(`Failed to ${action} task`);
+                        
+                        // Refresh tasks
+                        await populateTasks();
+                        showNotification(`Task ${action}ed successfully.`);
+                    } catch (error) {
+                        console.error(`Error ${action}ing task:`, error);
+                        showNotification(`Failed to ${action} task`, true);
+                    }
+                }
+                
+                // View task details
+                if (e.target.classList.contains('view-task') || e.target.classList.contains('view-proof')) {
+                    e.preventDefault();
+                    const taskId = e.target.getAttribute('data-task');
+                    showNotification(`Showing details for Task ${taskId}`);
+                }
+            });
+            
+            // Interest selection
+            document.querySelectorAll('.interest-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                });
+            });
+            
+            // Save interests
+            document.getElementById('save-interests').addEventListener('click', async function(e) {
+                e.preventDefault();
+                const selectedInterests = [];
+                document.querySelectorAll('.interest-card.selected').forEach(card => {
+                    selectedInterests.push(card.getAttribute('data-interest'));
+                });
+                
+                try {
+                    const response = await fetch(`${API_BASE}/interests/${studentId}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-API-KEY': CLIENT_API_KEY
+                        },
+                        body: JSON.stringify({ interests: selectedInterests })
+                    });
+                    
+                    if (!response.ok) throw new Error('Failed to save interests');
+                    
+                    showNotification('Your interests have been saved successfully!');
+                } catch (error) {
+                    console.error('Error saving interests:', error);
+                    showNotification('Failed to save interests', true);
+                }
+            });
+            
+            // Location sharing with real geolocation
+            document.getElementById('share-location').addEventListener('click', async function(e) {
+                e.preventDefault();
+                
+                try {
+                    const position = await getCurrentLocation();
+                    const response = await fetch(`${API_BASE}/location`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-API-KEY': CLIENT_API_KEY
+                        },
+                        body: JSON.stringify({
+                            studentId,
+                            latitude: position.lat,
+                            longitude: position.lng,
+                            accuracy: position.accuracy,
+                            timestamp: new Date().toISOString()
+                        })
+                    });
+                    
+                    if (!response.ok) throw new Error('Failed to share location');
+                    
+                    // Initialize map with real coordinates
+                    initMap(position.lat, position.lng);
+                    
+                    // Refresh location history
+                    await populateLocationHistory();
+                    
+                    showNotification('Location shared successfully with senior!');
+                } catch (error) {
+                    console.error('Error sharing location:', error);
+                    showNotification('Failed to share location. Please enable location services.', true);
+                }
+            });
+            
+            // Add new certification
+            document.getElementById('submit-certification').addEventListener('click', async function(e) {
+                e.preventDefault();
+                const name = document.getElementById('cert-name').value;
+                const org = document.getElementById('cert-org').value;
+                const issue = document.getElementById('cert-issue').value;
+                const expire = document.getElementById('cert-expire').value;
+                const file = document.getElementById('cert-file').files[0];
+                
+                if (name && org && issue && file) {
+                    try {
+                        // First upload the file
+                        const formData = new FormData();
+                        formData.append('cert_file', file);
+                        
+                        const uploadResponse = await fetch(`${API_BASE}/certifications/${studentId}/upload`, {
+                            method: 'POST',
+                            headers: { 'X-API-KEY': CLIENT_API_KEY },
+                            body: formData
+                        });
+                        
+                        if (!uploadResponse.ok) throw new Error('Failed to upload certification file');
+                        
+                        // Then create the certification record
+                        const certData = {
+                            name,
+                            organization: org,
+                            issue_date: issue,
+                            expiry_date: expire || null
+                        };
+                        
+                        const createResponse = await fetch(`${API_BASE}/certifications/${studentId}`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-API-KEY': CLIENT_API_KEY
+                            },
+                            body: JSON.stringify(certData)
+                        });
+                        
+                        if (!createResponse.ok) throw new Error('Failed to create certification');
+                        
+                        // Refresh certifications list
+                        await populateCertifications();
+                        
+                        // Reset form
+                        document.getElementById('cert-name').value = '';
+                        document.getElementById('cert-org').value = '';
+                        document.getElementById('cert-issue').value = '';
+                        document.getElementById('cert-expire').value = '';
+                        document.getElementById('cert-file').value = '';
+                        
+                        showNotification('Certification submitted successfully!');
+                    } catch (error) {
+                        console.error('Error submitting certification:', error);
+                        showNotification('Failed to submit certification', true);
+                    }
+                } else {
+                    showNotification('Please fill in all required fields', true);
+                }
+            });
+            
+            // Certification actions
+            document.addEventListener('click', async function(e) {
+                if (e.target.classList.contains('view-certification')) {
+                    e.preventDefault();
+                    const certId = e.target.getAttribute('data-id');
+                    showNotification(`Showing details for Certification ${certId}`);
+                }
+                
+                if (e.target.classList.contains('renew-certification')) {
+                    e.preventDefault();
+                    const certId = e.target.getAttribute('data-id');
+                    showNotification(`Starting renewal process for Certification ${certId}`);
+                }
+            });
+            
+            // Feedback submission
+            document.getElementById('submit-feedback').addEventListener('click', async function(e) {
+                e.preventDefault();
+                const taskId = document.getElementById('completedTaskSelect').value;
+                const timeSpent = document.getElementById('time-spent').value;
+                const feedback = document.getElementById('task-feedback').value;
+                const photo = document.getElementById('photo-proof').files[0];
+                const video = document.getElementById('video-proof').files[0];
+                
+                if (taskId && feedback) {
+                    try {
+                        // First upload files if provided
+                        const formData = new FormData();
+                        if (photo) formData.append('photo', photo);
+                        if (video) formData.append('video', video);
+                        
+                        let mediaResponse = null;
+                        if (formData.has('photo') || formData.has('video')) {
+                            mediaResponse = await fetch(`${API_BASE}/tasks/${taskId}/media`, {
+                                method: 'POST',
+                                headers: { 'X-API-KEY': CLIENT_API_KEY },
+                                body: formData
+                            });
+                            
+                            if (!mediaResponse.ok) throw new Error('Failed to upload media');
+                        }
+                        
+                        // Then submit feedback
+                        const feedbackResponse = await fetch(`${API_BASE}/tasks/${taskId}/feedback`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-API-KEY': CLIENT_API_KEY
+                            },
+                            body: JSON.stringify({
+                                studentId,
+                                timeSpent,
+                                feedback
+                            })
+                        });
+                        
+                        if (!feedbackResponse.ok) throw new Error('Failed to submit feedback');
+                        
+                        // Refresh student data and tasks
+                        const studentData = await fetchStudentData();
+                        if (studentData) {
+                            populateProfile(studentData);
+                            await populateTasks();
+                            await populateCompletedTasksSelect();
+                        }
+                        
+                        // Reset form
+                        document.getElementById('completedTaskSelect').value = '';
+                        document.getElementById('time-spent').value = '2';
+                        document.getElementById('photo-proof').value = '';
+                        document.getElementById('video-proof').value = '';
+                        document.getElementById('task-feedback').value = '';
+                        
+                        showNotification('Feedback submitted successfully!');
+                    } catch (error) {
+                        console.error('Error submitting feedback:', error);
+                        showNotification('Failed to submit feedback', true);
+                    }
+                } else {
+                    showNotification('Please select a task and provide your feedback', true);
+                }
+            });
+        }
+
+        // Initialize map with real coordinates
+        function initMap(lat, lng) {
+            const mapDiv = document.getElementById('map');
+            mapDiv.innerHTML = `
+                <div style="width: 100%; height: 100%; background-color: #e5f3ff; display: flex; justify-content: center; align-items: center;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-map-marker-alt" style="font-size: 48px; color: #e74c3c;"></i>
+                        <p>Your location is being shared</p>
+                        <small>Latitude: ${lat.toFixed(4)}, Longitude: ${lng.toFixed(4)}</small>
+                        <div style="margin-top: 10px;">
+                            <iframe 
+                                width="100%" 
+                                height="250" 
+                                frameborder="0" 
+                                scrolling="no" 
+                                marginheight="0" 
+                                marginwidth="0" 
+                                src="https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Helper function to show notifications
+        function showNotification(message, isError = false) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.backgroundColor = isError ? '#e74c3c' : '#27ae60';
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
